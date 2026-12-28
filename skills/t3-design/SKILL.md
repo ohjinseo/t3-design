@@ -1,11 +1,11 @@
 ---
 name: t3-design
-description: Design, prototype, implement or review T3 Code inspired desktop workspaces in Codex. Use for developer tools, dense lists, inspectors, command palettes, and Tauri or React apps when T3 styling is requested. Skip marketing pages, unrelated backend work, and changing the T3 host theme.
+description: Design, prototype, implement or review T3 Code inspired desktop workspaces across coding agents. Use for developer tools, dense lists, inspectors, command palettes, and Tauri or React apps when T3 styling is requested. Skip marketing pages, unrelated backend work, and changing the T3 host theme.
 ---
 
 # T3 Design
 
-Read [system.md](references/system.md) for the source baseline and [review.md](references/review.md) before delivery. Resolve all paths relative to this skill.
+Read [system.md](references/system.md) for the source baseline and [review.md](references/review.md) before delivery. Resolve bundled files from the directory containing this SKILL.md. Use the host's available file, command and preview tools. When scripting is unavailable, adapt the HTML template and CSS directly. If rendering is unavailable, deliver the file and clearly separate source inspection from visual verification.
 
 1. Honor the requested mode. For review, report observed issues without editing. For a targeted polish, preserve navigation, order, sizing and color choices outside the request. For a new workspace, identify the user's main decision, the object they return to, and the evidence they need. Inspect existing components, shortcuts, theme variables and real data shapes first.
 2. Choose the smallest useful layout. Use a project tree plus master/detail for repeated inspection, a single searchable list and preview for launchers, or an editor and docked output for authoring. Do not force three columns. Give one action a stable home. Keep selection when changing a filter where possible. Write down entry, success, no results, invalid input, cancellation, and recovery.

@@ -1,0 +1,52 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>__TITLE__</title>
+<style>
+/*TOKENS*/
+*{box-sizing:border-box}body{margin:0;background:var(--canvas);color:var(--fg);font:14px/1.5 var(--sans)}
+button,input{font:inherit;color:inherit;background:transparent;border:none;padding:6px var(--inset);border-radius:var(--radius);text-align:left;min-height:var(--row);overflow-wrap:anywhere}
+button{cursor:pointer}button:hover{background:var(--hover)}button[aria-pressed=true]{background:var(--selected)}
+:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
+header,nav,footer{display:flex;align-items:center;gap:8px;padding:8px 16px;border-bottom:1px solid var(--line)}
+header button{margin-left:auto;color:var(--mut);background:var(--surface)}
+main{display:grid;grid-template-columns:220px 1fr;min-height:410px}
+aside{padding:8px;background:var(--rail)}aside button,dialog button,input{width:100%}
+section,article{min-width:0;overflow-wrap:anywhere}article{padding:20px}p{white-space:pre-wrap}
+input{background:var(--surface);margin-bottom:10px}h1{font-size:19px}footer,small{color:var(--mut);font-size:12px}
+nav button[aria-pressed=true]{border-bottom:2px solid var(--accent);border-radius:0;background:none}
+dialog{background:var(--surface);border:1px solid #333;border-radius:12px;width:min(94%,576px);padding:8px}dialog::backdrop{background:#0009}
+@media(max-width:650px){main{display:block}aside{max-height:190px;overflow:auto}}
+</style>
+<header><b>__TITLE__</b><button id="open">Search　⌘ K</button></header>
+<main><aside><input id="filter" placeholder="Filter items" aria-label="Filter items"><div id="items"></div></aside>
+<section><nav><button>Overview</button><button>Details</button></nav><article aria-live="polite"><small id="group"></small><h1></h1><p></p></article></section></main>
+<footer>Local prototype · ↑ ↓ Select · Enter Open · Esc Close</footer>
+<dialog><input id="search" placeholder="Search all items" aria-label="Search all items"><div id="matches"></div><button id="close">Close</button></dialog>
+<script>
+const rows=__DATA__, $=s=>document.querySelector(s), modal=$('dialog');
+let current=rows[0],tab=0;
+function list(popup){
+ const root=$(popup?'#matches':'#items'),q=$(popup?'#search':'#filter').value.toLowerCase();
+ const found=rows.filter(x=>(x.name+' '+x.group).toLowerCase().includes(q));
+ if(!popup&&!found.includes(current))current=found[0];
+ root.replaceChildren();
+ for(const row of found){
+  const b=document.createElement('button');b.textContent=row.name;b.setAttribute('aria-pressed',row===current);
+  b.onclick=()=>{current=row;if(popup){modal.close();$('#filter').value=''}list(false);$('#items [aria-pressed=true]')?.focus()};root.append(b)
+ }
+ if(!found.length)root.textContent='No matches';
+ if(popup)return;
+ $('#group').textContent=current?.group||'';$('h1').textContent=current?.name||'No selection';
+ $('p').textContent=current?(tab?JSON.stringify(current,null,2):current.detail):'Clear the filter to see all items.';
+ document.querySelectorAll('nav button').forEach((b,i)=>{b.setAttribute('aria-pressed',i===tab);b.onclick=()=>{tab=i;list(false)}})
+}
+$('#open').onclick=()=>{$('#search').value='';list(true);modal.showModal();$('#search').focus()};
+$('#close').onclick=()=>modal.close();$('#filter').oninput=()=>list(false);$('#search').oninput=()=>list(true);
+document.onkeydown=e=>{
+ if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();if(!modal.open)$('#open').click();return}
+ const bs=[...document.querySelectorAll(modal.open?'#matches button':'#items button')];
+ if(e.key==='Enter'&&e.target.matches('input'))bs[0]?.click();
+ if(!bs.length||!['ArrowUp','ArrowDown'].includes(e.key))return;
+ e.preventDefault();const i=bs.indexOf(e.target),b=bs[i<0?0:(i+bs.length+(e.key==='ArrowUp'?-1:1))%bs.length];
+ if(!modal.open)b.click();else b.focus()
+};list(false)
+</script></html>

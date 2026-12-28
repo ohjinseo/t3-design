@@ -1,0 +1,4 @@
+interface:
+  display_name: "T3 Design"
+  short_description: "Design, prototype and review focused desktop workspaces"
+  default_prompt: "Use $t3-design to adapt this workspace to a T3 Code style."
